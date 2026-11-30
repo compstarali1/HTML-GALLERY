@@ -1,392 +1,446 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DevGallery | Crystal 3D Explorer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#030308',
-                        crystal: 'rgba(255, 255, 255, 0.04)',
-                        glass: 'rgba(18, 22, 36, 0.55)',
-                        accent: '#00F0FF',
-                        secondary: '#8B5CF6',
-                        html: '#E85D24',
-                        mhtml: '#2563EB',
-                        eml: '#3B82F6',
-                        success: '#10B981',
-                        warning: '#F59E0B',
-                        danger: '#EF4444'
-                    },
-                    boxShadow: {
-                        'crystal': 'inset 0 0 0 1px rgba(255,255,255,0.12), 0 8px 32px rgba(0,0,0,0.4), 0 0 16px rgba(0, 240, 255, 0.1)',
-                        'crystal-hover': 'inset 0 0 0 1px rgba(255,255,255,0.2), 0 12px 48px rgba(0,0,0,0.5), 0 0 24px rgba(0, 240, 255, 0.25)',
-                        'glow-accent': '0 0 18px rgba(0, 240, 255, 0.5), 0 0 36px rgba(139, 92, 246, 0.25)',
-                        'glow-html': '0 0 18px rgba(232, 93, 36, 0.5)',
-                        'glow-mhtml': '0 0 18px rgba(37, 99, 235, 0.5)',
-                        'float': '0 10px 30px rgba(0,0,0,0.3)'
-                    },
-                    screens: { 'xs': '480px' }
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .perspective-3d { perspective: 1800px; }
-            .preserve-3d { transform-style: preserve-3d; }
-            .backface-hidden { backface-visibility: hidden; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Crystal Gallery Pro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060c;--glass:rgba(20,24,40,.55);--line:rgba(255,255,255,.09);--text:#e8ecf7;--muted:#8a93ad;--a:#00e5ff;--b:#8b5cf6;--r:16px;--cols:4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 20%,rgba(0,229,255,.13),transparent 40%),radial-gradient(circle at 80% 30%,rgba(139,92,246,.15),transparent 45%),radial-gradient(circle at 50% 95%,rgba(16,185,129,.08),transparent 40%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) rotate(2deg)}}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.2s}
+.icon:hover{background:rgba(0,229,255,.18);color:#fff;transform:scale(1.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;font-weight:500;transition:.2s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
 
-            .bg-deep-space {
-                background: linear-gradient(-45deg, #020408, #0b0f24, #120f29, #031228);
-                background-size: 400% 400%;
-                animation: shiftSpace 22s ease infinite;
-            }
-            @keyframes shiftSpace {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-            }
+/* Header */
+header{position:sticky;top:0;z-index:50;margin:12px;padding:14px 18px;border-radius:var(--r);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#05060c;box-shadow:0 0 22px rgba(0,229,255,.35)}
+h1{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{position:relative}
+.search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px}
+.search input{padding:9px 12px 9px 32px;width:190px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:13px}
+select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:13px}
+select option{background:#111527}
+.chips{display:flex;gap:6px}
+.chip{padding:7px 11px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--line);color:var(--muted);transition:.2s;background:none}
+.chip.on{color:#05060c;background:var(--a);border-color:var(--a);font-weight:600}
+.density{display:flex;align-items:center;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.density button{padding:8px 11px;color:var(--muted)}
+.density button:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.density span{min-width:58px;text-align:center;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--a)}
 
-            .crystal-glass {
-                background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-                backdrop-filter: blur(20px) saturate(180%);
-                border: 1px solid rgba(255,255,255,0.1);
-                box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), inset 0 -1px 0 rgba(0,0,0,0.15);
-            }
-            .crystal-glow {
-                background: linear-gradient(135deg, rgba(0,240,255,0.12), rgba(139,92,246,0.06));
-                border: 1px solid rgba(0,240,255,0.2);
-            }
+/* Stats */
+.stats{margin:0 18px 16px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.stats b{color:var(--text);font-weight:600}
 
-            .float-3d {
-                transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-                transform: translateZ(0);
-                will-change: transform;
-            }
-            .float-3d:hover {
-                transform: translateZ(28px) rotateX(6deg) rotateY(-6deg) scale(1.03);
-            }
+/* Grid + 3D cards */
+main{padding:0 18px 80px;perspective:1400px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(min(var(--cols),2),minmax(0,1fr));gap:12px}}
+.card{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1);cursor:pointer;animation:rise .6s both;animation-delay:var(--d,0ms)}
+.card:hover{transform:translateZ(24px)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotateX(14deg)}}
+.face{border-radius:var(--r);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,box-shadow .3s;transform-style:preserve-3d}
+.card:hover .face{box-shadow:0 0 0 1px rgba(0,229,255,.45),0 22px 50px rgba(0,0,0,.55),0 0 40px rgba(0,229,255,.15)}
+.thumb{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden}
+.thumb iframe{position:absolute;top:0;left:0;width:1280px;height:960px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s}
+.thumb iframe.on{opacity:1}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,6,12,.6));pointer-events:none}
+.shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover .shine{opacity:1}
+.meta{padding:10px 12px 11px;background:rgba(14,18,32,.88);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r)}
+.fname{font-family:"JetBrains Mono",monospace;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d2ea}
+.fname:hover{color:var(--a)}
+.frow{font-size:10px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:5px;letter-spacing:.06em}
+.t-html{background:rgba(232,93,36,.2);color:#ff9b6b}.t-mhtml{background:rgba(37,99,235,.25);color:#8db4ff}.t-eml{background:rgba(16,185,129,.2);color:#6ee7b7}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;border-radius:var(--r)}
+.empty i{font-size:46px;color:var(--a);opacity:.35;margin-bottom:16px}
+.empty p{color:var(--muted);margin-bottom:18px}
 
-            /* Fast, stable thumbnails - no flashing */
-            .thumb-frame {
-                transform: scale(0.18);
-                transform-origin: top left;
-                width: 556%;
-                height: 556%;
-                border: none;
-                pointer-events: none;
-                user-select: none;
-                opacity: 0.75;
-                will-change: opacity;
-            }
-            .thumb-container {
-                overflow: hidden;
-                width: 100%;
-                height: 100%;
-                position: relative;
-                background: #ffffff;
-            }
+/* Drop overlay */
+.drop{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:rgba(5,6,12,.75);backdrop-filter:blur(6px);pointer-events:none}
+.drop.on{display:grid}
+.drop div{padding:50px 70px;border:2px dashed var(--a);border-radius:24px;font-size:20px;font-weight:600;color:var(--a)}
 
-            /* Sliding controls */
-            .modal-header {
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 20;
-                transform: translateY(-100%);
-                transition: transform 0.3s ease;
-            }
-            .modal-header.open {
-                transform: translateY(0);
-            }
-            .modal-trigger {
-                position: absolute;
-                top: 0;
-                right: 0;
-                z-index: 21;
-                margin: 1rem;
-            }
+/* Viewer */
+.modal{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:#0a0c16}
+.modal.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.viewer{position:absolute;inset:0;overflow:auto;background:#fff}
+.viewer iframe{width:100%;height:100%;border:0;background:#fff;transform-origin:0 0;display:block}
+.bar{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;transition:opacity .4s,transform .4s}
+.top{top:14px;left:14px;right:14px;justify-content:space-between}
+.bottom{bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.nav{top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;z-index:5;display:grid;place-items:center;background:rgba(10,12,22,.55);border:1px solid var(--line);color:var(--text);backdrop-filter:blur(10px);transition:opacity .4s,background .2s}
+.nav:hover{background:rgba(0,229,255,.25)}
+.nav.l{left:14px}.nav.r{right:14px}
+.info{min-width:0;flex:1;padding:0 6px}
+.info .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .m{font-size:11px;color:var(--muted)}
+.acts{display:flex;gap:6px}
+.pos{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);padding:0 8px}
+.bar,.nav{opacity:.85}
+.modal.idle .bar,.modal.idle .nav{opacity:.1}
+.modal.idle .bar:hover,.modal.idle .nav:hover,.modal.idle .bar:focus-within{opacity:1}
+.modal .icon{width:36px;height:36px;font-size:13px}
+.modal .icon.on{background:rgba(0,229,255,.25);color:#fff}
+.close:hover{background:rgba(239,68,68,.35)!important}
+.dl:hover{background:rgba(16,185,129,.3)!important}
 
-            .scrollbar-crystal {
-                scrollbar-width: thin;
-                scrollbar-color: rgba(0,240,255,0.6) rgba(255,255,255,0.05);
-            }
-            .scrollbar-crystal::-webkit-scrollbar { width: 10px; }
-            .scrollbar-crystal::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 10px; }
-            .scrollbar-crystal::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00F0FF, #8B5CF6); border-radius: 10px; border: 2px solid rgba(255,255,255,0.05); }
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);z-index:400;padding:10px 16px;border-radius:12px;font-size:13px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
 
-            .spinner { animation: spin 1.4s linear infinite; }
-            @keyframes spin { 100% { transform: rotate(360deg); } }
-
-            .lazy { opacity: 0; transition: opacity 0.3s ease; }
-            .lazy.loaded { opacity: 1; }
-        }
-    </style>
+@media(max-width:640px){.search input{width:140px}.info .m{display:none}.bar.top{top:8px;left:8px;right:8px}.bottom .lbl{display:none}}
+</style>
 </head>
-<body class="bg-deep-space text-white min-h-screen overflow-x-hidden perspective-3d">
+<body>
 
-    <!-- Floating Action Buttons -->
-    <div class="fixed bottom-6 right-6 z-[100] flex flex-col gap-4">
-        <button id="viewSizeBtn" class="crystal-glass w-14 h-14 rounded-full flex items-center justify-center shadow-crystal hover:shadow-crystal-hover text-accent hover:text-white" title="Toggle 1 / 2 per row">
-            <i class="fa-solid fa-th-large text-xl"></i>
-        </button>
-        <button id="addFilesBtn" class="crystal-glass w-14 h-14 rounded-full flex items-center justify-center shadow-crystal hover:shadow-crystal-hover text-success hover:text-white" title="Add Files">
-            <i class="fa-solid fa-file-import text-xl"></i>
-        </button>
+<header class="glass">
+  <div class="brand">
+    <div class="logo"><i class="fa-solid fa-gem"></i></div>
+    <div><h1>Crystal Gallery Pro</h1><div class="sub">HTML · MHTML · EML</div></div>
+  </div>
+  <div class="tools">
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" placeholder="Filter by name" aria-label="Filter by filename"></div>
+    <div class="chips" role="group" aria-label="File type">
+      <button class="chip on" data-t="all">All</button>
+      <button class="chip" data-t="html">HTML</button>
+      <button class="chip" data-t="mhtml">MHTML</button>
+      <button class="chip" data-t="eml">EML</button>
     </div>
-
-    <header class="sticky top-0 z-50 crystal-glass crystal-glow border-b border-accent/20 px-4 xs:px-6 py-4 shadow-glow-accent">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-secondary flex items-center justify-center shadow-glow-accent">
-                    <i class="fa-solid fa-gem text-dark text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl xs:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary">CRYSTAL GALLERY</h1>
-                    <p class="text-[10px] text-accent/70">HTML • MHTML • EML Viewer</p>
-                </div>
-            </div>
-            <button id="sortBtn" class="crystal-glass px-3 py-2 rounded-lg text-sm">
-                <i class="fa-solid fa-sort mr-1"></i> <span class="hidden xs:inline">Newest</span>
-            </button>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 pb-20">
-        <div id="galleryContainer" class="h-[75vh] overflow-y-auto scrollbar-crystal pr-2 preserve-3d">
-            <div id="galleryGrid" class="grid grid-cols-2 gap-4"></div>
-        </div>
-    </main>
-
-    <!-- Viewer Modal - NO AUTO DOWNLOAD -->
-    <div id="htmlModal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/70 p-4">
-        <div class="relative w-full max-w-5xl h-[85vh] rounded-2xl crystal-glass crystal-glow border border-accent/30 shadow-glow-accent overflow-hidden flex flex-col">
-            
-            <!-- Sliding Controls Menu -->
-            <div id="modalHeader" class="modal-header crystal-glass p-4 border-b border-accent/20">
-                <div class="flex flex-wrap justify-between items-center gap-3">
-                    <div>
-                        <span id="modalFileName" class="text-accent font-bold block truncate max-w-[250px]"></span>
-                        <span id="modalFileMeta" class="text-xs text-gray-300"></span>
-                    </div>
-                    <div class="flex gap-2">
-                        <button id="downloadBtn" class="crystal-glass px-3 py-2 rounded-lg text-success hover:shadow-crystal-hover" title="Download File">
-                            <i class="fa-solid fa-download mr-1"></i> <span class="hidden sm:inline">Download</span>
-                        </button>
-                        <button id="printBtn" class="crystal-glass px-3 py-2 rounded-lg text-warning hover:shadow-crystal-hover" title="Print">
-                            <i class="fa-solid fa-print mr-1"></i> <span class="hidden sm:inline">Print</span>
-                        </button>
-                        <button id="zoomBtn" class="crystal-glass px-3 py-2 rounded-lg text-accent hover:shadow-crystal-hover" title="Zoom">
-                            <i class="fa-solid fa-search-plus mr-1"></i> <span class="hidden sm:inline">Zoom</span>
-                        </button>
-                        <button id="closeModalBtn" class="crystal-glass px-3 py-2 rounded-lg text-danger hover:shadow-crystal-hover" title="Close">
-                            <i class="fa-solid fa-xmark mr-1"></i> <span class="hidden sm:inline">Close</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Menu Toggle Button -->
-            <button id="modalToggleBtn" class="modal-trigger crystal-glass w-12 h-12 rounded-lg flex items-center justify-center text-accent shadow-crystal hover:shadow-crystal-hover">
-                <i class="fa-solid fa-ellipsis-vertical"></i>
-            </button>
-
-            <!-- Document Display Area -->
-            <div class="flex-1 relative overflow-hidden">
-                <div id="modalLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-dark/80 z-10 hidden">
-                    <i class="fa-solid fa-circle-notch text-accent text-4xl spinner mb-3"></i>
-                    <p class="text-accent font-mono">Loading document...</p>
-                </div>
-                <iframe id="fullFrame" class="w-full h-full border-none bg-white" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"></iframe>
-            </div>
-
-            <!-- Navigation -->
-            <div class="p-3 crystal-glass border-t border-accent/20 flex justify-between items-center">
-                <button id="prevBtn" class="crystal-glass px-4 py-2 rounded-lg hover:shadow-crystal-hover">
-                    <i class="fa-solid fa-chevron-left mr-1"></i> Previous
-                </button>
-                <span id="fileCounter" class="text-accent font-bold">0 / 0</span>
-                <button id="nextBtn" class="crystal-glass px-4 py-2 rounded-lg hover:shadow-crystal-hover">
-                    Next <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </div>
-        </div>
+    <select id="sort" aria-label="Sort by"><option value="date">Date</option><option value="name">Name</option><option value="size">Size</option></select>
+    <button id="dir" class="icon" title="Toggle sort direction (S)" aria-label="Toggle sort direction"><i class="fa-solid fa-arrow-down-wide-short"></i></button>
+    <div class="density" title="Grid density ( [ and ] )">
+      <button id="dec" aria-label="Fewer columns"><i class="fa-solid fa-minus"></i></button>
+      <span id="cols">4 per row</span>
+      <button id="inc" aria-label="More columns"><i class="fa-solid fa-plus"></i></button>
     </div>
+    <button id="add" class="btn" title="Add files (O)"><i class="fa-solid fa-file-import"></i> Add</button>
+    <button id="clear" class="btn" title="Remove all files"><i class="fa-solid fa-trash-can"></i></button>
+    <input type="file" id="picker" accept=".html,.htm,.mhtml,.mht,.eml" multiple hidden>
+  </div>
+</header>
 
-    <input type="file" id="htmlFilesInput" accept=".html,.htm,.mhtml,.eml" multiple class="hidden">
+<div class="stats"><span id="count"></span><span id="total"></span></div>
 
-    <script>
-        let htmlFiles = [];
-        let currentIndex = 0;
-        let sortNewestFirst = true;
-        let viewMode = 'compact';
-        let observer;
-        let headerOpen = false;
+<main>
+  <div id="grid" class="grid"></div>
+</main>
 
-        const galleryGrid = document.getElementById('galleryGrid');
-        const htmlFilesInput = document.getElementById('htmlFilesInput');
-        const addFilesBtn = document.getElementById('addFilesBtn');
-        const sortBtn = document.getElementById('sortBtn');
-        const viewSizeBtn = document.getElementById('viewSizeBtn');
-        const htmlModal = document.getElementById('htmlModal');
-        const fullFrame = document.getElementById('fullFrame');
-        const modalLoader = document.getElementById('modalLoader');
-        const modalFileName = document.getElementById('modalFileName');
-        const modalFileMeta = document.getElementById('modalFileMeta');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const printBtn = document.getElementById('printBtn');
-        const zoomBtn = document.getElementById('zoomBtn');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-        const modalToggleBtn = document.getElementById('modalToggleBtn');
-        const modalHeader = document.getElementById('modalHeader');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const fileCounter = document.getElementById('fileCounter');
+<!-- Viewer -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="File viewer">
+  <div class="viewer" id="viewer"><iframe id="frame" sandbox="allow-same-origin allow-forms allow-popups allow-modals" title="Document preview"></iframe></div>
 
-        function initLazyLoad() {
-            observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const iframe = entry.target;
-                        iframe.src = iframe.dataset.src;
-                        iframe.onload = () => iframe.classList.add('loaded');
-                        observer.unobserve(iframe);
-                    }
-                });
-            }, { rootMargin: '200px 0px', threshold: 0.1 });
-        }
+  <div class="bar top glass">
+    <div class="info"><div class="n" id="mName"></div><div class="m" id="mMeta"></div></div>
+    <div class="acts">
+      <button class="icon" id="zOut" title="Zoom out (-)" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+      <button class="icon" id="zIn" title="Zoom in (+)" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+      <button class="icon" id="print" title="Print (P)" aria-label="Print"><i class="fa-solid fa-print"></i></button>
+      <button class="icon dl" id="dl" title="Download (D)" aria-label="Download"><i class="fa-solid fa-download"></i></button>
+      <button class="icon" id="fs" title="Fullscreen (F)" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+      <button class="icon close" id="close" title="Close (Esc)" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
 
-        function getFileTypeStyles(filename) {
-            const ext = filename.split('.').pop().toLowerCase();
-            switch(ext) {
-                case 'html': case 'htm': return { color: 'text-html', border: 'border-html/30', icon: 'fa-html5' };
-                case 'mhtml': return { color: 'text-mhtml', border: 'border-mhtml/30', icon: 'fa-file-contract' };
-                case 'eml': return { color: 'text-eml', border: 'border-eml/30', icon: 'fa-envelope' };
-                default: return { color: 'text-accent', border: 'border-accent/30', icon: 'fa-file-code' };
-            }
-        }
+  <button class="nav l glass" id="prev" title="Previous (←)" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="nav r glass" id="next" title="Next (→)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
 
-        function loadDefaultFile() {
-            htmlFiles.push({ name: 'gallexy.html', url: 'gallexy.html', size: 'Default', date: Date.now() });
-            renderGallery();
-        }
+  <div class="bar bottom glass">
+    <button class="icon" id="play" title="Slideshow (Space)" aria-label="Play slideshow"><i class="fa-solid fa-play"></i></button>
+    <span class="pos" id="pos"></span>
+  </div>
+</div>
 
-        function loadFiles(files) {
-            if (!files.length) return;
-            const validFiles = Array.from(files).filter(f => /\.(html|htm|mhtml|eml)$/i.test(f.name));
-            const newFiles = validFiles.map(f => ({
-                name: f.name,
-                url: URL.createObjectURL(f),
-                size: (f.size / 1024).toFixed(1) + ' KB',
-                date: f.lastModified
-            }));
-            htmlFiles = [...htmlFiles, ...newFiles].sort((a,b) => sortNewestFirst ? b.date - a.date : a.date - b.date);
-            renderGallery();
-        }
+<div id="drop" class="drop"><div><i class="fa-solid fa-cloud-arrow-up"></i>&nbsp; Drop HTML, MHTML or EML files</div></div>
+<div id="toast" class="toast glass"></div>
 
-        function renderGallery() {
-            galleryGrid.innerHTML = '';
-            galleryGrid.className = viewMode === 'compact' ? 'grid grid-cols-2 gap-4' : 'grid grid-cols-1 gap-6';
+<script>
+const $ = s => document.querySelector(s);
+const S = { files: [], view: [], q: '', type: 'all', sort: 'date', desc: true, cols: 4, cur: 0, zoom: 1, timer: null };
+const fmt = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(2) + ' MB';
+const kindOf = n => { const e = n.split('.').pop().toLowerCase(); return e.startsWith('htm') ? 'html' : e === 'eml' ? 'eml' : 'mhtml'; };
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let ro, io;
 
-            if (htmlFiles.length === 0) {
-                galleryGrid.innerHTML = `<div class="crystal-glass rounded-xl p-8 text-center col-span-2">
-                    <i class="fa-solid fa-folder-open text-accent/30 text-5xl mb-3"></i>
-                    <p class="text-accent/70">Add your HTML/MHTML files</p>
-                </div>`;
-                return;
-            }
+/* ---------- Data ---------- */
+function addFiles(list) {
+  const ok = Array.from(list).filter(f => /\.(html?|mhtml?|mht|eml)$/i.test(f.name));
+  if (!ok.length) return toast('No supported files found');
+  ok.forEach(f => {
+    const kind = kindOf(f.name);
+    // Browsers can't render MHTML/EML natively, so they are shown as readable source text.
+    const blob = new Blob([f], { type: kind === 'html' ? 'text/html' : 'text/plain' });
+    S.files.push({ name: f.name, size: f.size, date: f.lastModified || Date.now(), kind, url: URL.createObjectURL(blob) });
+  });
+  render();
+  toast(`Added ${ok.length} file${ok.length > 1 ? 's' : ''}`);
+}
 
-            htmlFiles.forEach((file, idx) => {
-                const styles = getFileTypeStyles(file.name);
-                const heightClass = viewMode === 'compact' ? 'h-56' : 'h-72';
+function sampleFile(name, title, hue, days) {
+  const isHtml = name.endsWith('.html');
+  const body = isHtml
+    ? `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,hsl(${hue} 90% 55%),hsl(${hue + 60} 70% 22%));color:#fff;min-height:100vh;padding:64px}h1{font-size:76px;margin:0 0 18px;letter-spacing:-.03em}p{font-size:28px;opacity:.85;max-width:900px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}.g div{background:rgba(255,255,255,.15);border-radius:24px;height:220px}</style></head><body><h1>${title}</h1><p>Sample document. Add your own files with the Add button or drag them onto the page.</p><div class="g"><div></div><div></div><div></div></div></body></html>`
+    : `From: demo@example.com\nSubject: ${title}\n\nThis is a sample ${name.split('.').pop().toUpperCase()} message shown as source text.`;
+  return new File([body], name, { type: isHtml ? 'text/html' : 'text/plain', lastModified: Date.now() - days * 864e5 });
+}
 
-                const card = document.createElement('div');
-                card.className = `crystal-glass rounded-xl overflow-hidden ${heightClass} relative border ${styles.border} float-3d cursor-pointer shadow-crystal`;
+const SAMPLES = [
+  ['quarterly-report.html', 'Quarterly Report', 200, 1], ['landing-page-v2.html', 'Landing Page', 260, 2],
+  ['invoice-0042.html', 'Invoice 0042', 30, 3], ['team-roster.html', 'Team Roster', 140, 4],
+  ['pricing-table.html', 'Pricing', 290, 5], ['design-tokens.html', 'Design Tokens', 320, 6],
+  ['status-board.html', 'Status Board', 170, 7], ['changelog.html', 'Changelog', 230, 8],
+  ['welcome-mail.eml', 'Welcome', 150, 9], ['archive-2025.mhtml', 'Archive 2025', 20, 10],
+  ['newsletter-draft.html', 'Newsletter', 340, 11], ['readme-preview.html', 'README Preview', 110, 12]
+];
+function loadDemo() {
+  addFiles(SAMPLES.map(([n, t, h, d]) => sampleFile(n, t, h, d)));
+}
 
-                card.innerHTML = `
-                    <div class="thumb-container">
-                        <iframe class="thumb-frame lazy" data-src="${file.url}" sandbox="allow-same-origin"></iframe>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-2 crystal-glass border-t ${styles.border}">
-                        <p class="${styles.color} font-semibold font-mono truncate text-sm">${file.name}</p>
-                        <p class="text-gray-300 text-xs">${file.size}</p>
-                    </div>
-                `;
+/* ---------- View model ---------- */
+function computeView() {
+  const q = S.q.toLowerCase();
+  const key = { name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }), date: (a, b) => a.date - b.date, size: (a, b) => a.size - b.size }[S.sort];
+  return S.files
+    .filter(f => (S.type === 'all' || f.kind === S.type) && f.name.toLowerCase().includes(q))
+    .sort((a, b) => key(a, b) * (S.desc ? -1 : 1));
+}
 
-                // ✅ ONLY opens viewer, NO download
-                card.onclick = () => { currentIndex = idx; openModal(); };
-                galleryGrid.appendChild(card);
-            });
+/* ---------- Render ---------- */
+function render() {
+  S.view = computeView();
+  if (ro) ro.disconnect();
+  if (io) io.disconnect();
+  const g = $('#grid');
+  g.style.setProperty('--cols', S.cols);
+  $('#cols').textContent = S.cols + ' per row';
+  $('#count').innerHTML = `Showing <b>${S.view.length}</b> of ${S.files.length} files`;
+  $('#total').textContent = fmt(S.files.reduce((s, f) => s + f.size, 0)) + ' total';
+  $('#dir').innerHTML = `<i class="fa-solid ${S.desc ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short'}"></i>`;
 
-            document.querySelectorAll('.lazy').forEach(el => observer.observe(el));
-        }
+  if (!S.files.length) {
+    g.innerHTML = `<div class="empty glass"><i class="fa-solid fa-folder-open"></i><p>Your gallery is empty.</p><button class="btn" id="demo"><i class="fa-solid fa-wand-magic-sparkles"></i> Load demo files</button></div>`;
+    $('#demo').onclick = loadDemo;
+    return;
+  }
+  if (!S.view.length) {
+    g.innerHTML = `<div class="empty glass"><i class="fa-solid fa-magnifying-glass"></i><p>No files match your filter.</p></div>`;
+    return;
+  }
 
-        function openModal() {
-            const file = htmlFiles[currentIndex];
-            modalFileName.textContent = file.name;
-            modalFileMeta.textContent = `${file.size} • ${new Date(file.date).toLocaleString()}`;
-            fileCounter.textContent = `${currentIndex + 1} / ${htmlFiles.length}`;
-            modalLoader.classList.remove('hidden');
-            fullFrame.src = file.url;
-            fullFrame.onload = () => modalLoader.classList.add('hidden');
-            htmlModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
+  g.innerHTML = S.view.map((f, i) => `
+    <article class="card" data-i="${i}" style="--d:${Math.min(i, 24) * 40}ms" tabindex="0" aria-label="${esc(f.name)}">
+      <div class="face glass">
+        <div class="thumb">
+          <iframe data-src="${f.url}" sandbox="" tabindex="-1" aria-hidden="true"></iframe>
+          <div class="shine"></div>
+        </div>
+        <div class="meta">
+          <div class="fname" data-copy title="Click to copy name">${esc(f.name)}</div>
+          <div class="frow"><span>${fmt(f.size)}</span><span class="badge t-${f.kind}">${f.kind.toUpperCase()}</span></div>
+        </div>
+      </div>
+    </article>`).join('');
 
-        function closeModal() {
-            htmlModal.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-            fullFrame.src = 'about:blank';
-            modalHeader.classList.remove('open');
-            headerOpen = false;
-        }
+  ro = new ResizeObserver(entries => entries.forEach(e => {
+    const fr = e.target.querySelector('iframe');
+    if (fr) fr.style.transform = `scale(${e.contentRect.width / 1280})`;
+  }));
+  io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const fr = e.target.querySelector('iframe');
+    fr.src = fr.dataset.src;
+    fr.onload = () => fr.classList.add('on');
+    io.unobserve(e.target);
+  }), { rootMargin: '300px' });
+  g.querySelectorAll('.thumb').forEach(t => { ro.observe(t); io.observe(t); });
+}
 
-        function toggleHeader() {
-            headerOpen = !headerOpen;
-            modalHeader.classList.toggle('open', headerOpen);
-        }
+/* ---------- 3D tilt ---------- */
+const grid = $('#grid');
+grid.addEventListener('mousemove', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const f = c.querySelector('.face');
+  f.style.setProperty('--ry', ((x - .5) * 14) + 'deg');
+  f.style.setProperty('--rx', ((.5 - y) * 11) + 'deg');
+  c.style.setProperty('--mx', (x * 100) + '%');
+  c.style.setProperty('--my', (y * 100) + '%');
+});
+grid.addEventListener('mouseout', e => {
+  const c = e.target.closest('.card');
+  if (c && !c.contains(e.relatedTarget)) {
+    const f = c.querySelector('.face');
+    f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg');
+  }
+});
+grid.addEventListener('click', e => {
+  if (e.target.closest('[data-copy]')) {
+    const name = e.target.textContent;
+    navigator.clipboard?.writeText(name).catch(() => {});
+    return toast('Copied ' + name);
+  }
+  const c = e.target.closest('.card'); if (c) open(+c.dataset.i);
+});
+grid.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) open(+e.target.dataset.i); });
 
-        sortBtn.onclick = () => {
-            sortNewestFirst = !sortNewestFirst;
-            htmlFiles.sort((a,b) => sortNewestFirst ? b.date - a.date : a.date - b.date);
-            renderGallery();
-            sortBtn.innerHTML = sortNewestFirst ? `<i class="fa-solid fa-arrow-down mr-1"></i> Newest` : `<i class="fa-solid fa-arrow-up mr-1"></i> Oldest`;
-        };
+/* ---------- Viewer ---------- */
+function open(i) {
+  S.cur = i;
+  $('#modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  wake();
+  show();
+}
+function show() {
+  const f = S.view[S.cur]; if (!f) return;
+  $('#frame').src = f.url;
+  setZoom(1);
+  $('#mName').textContent = f.name;
+  $('#mMeta').textContent = `${fmt(f.size)} · ${new Date(f.date).toLocaleString()} · ${f.kind.toUpperCase()}`;
+  $('#pos').textContent = `${S.cur + 1} / ${S.view.length}`;
+}
+function nav(d) {
+  const n = S.view.length; if (!n) return;
+  S.cur = (S.cur + d + n) % n; show();
+}
+function setZoom(z) {
+  S.zoom = Math.min(3, Math.max(.5, z));
+  const fr = $('#frame');
+  fr.style.width = fr.style.height = (100 / S.zoom) + '%';
+  fr.style.transform = `scale(${S.zoom})`;
+  $('#zIn').disabled = S.zoom >= 3; $('#zOut').disabled = S.zoom <= .5;
+}
+function close() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  stopPlay();
+  $('#modal').classList.remove('open');
+  $('#frame').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+function download() {
+  const f = S.view[S.cur]; if (!f) return;
+  const a = document.createElement('a'); a.href = f.url; a.download = f.name; a.click();
+  toast('Downloading ' + f.name);
+}
+function printDoc() { try { $('#frame').contentWindow.print(); } catch { toast('Printing unavailable'); } }
+function toggleFs() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else $('#modal').requestFullscreen?.().catch(() => toast('Fullscreen not available'));
+}
+function togglePlay() { S.timer ? stopPlay() : startPlay(); }
+function startPlay() {
+  S.timer = setInterval(() => nav(1), 5000);
+  $('#play').innerHTML = '<i class="fa-solid fa-pause"></i>';
+  $('#play').classList.add('on');
+}
+function stopPlay() {
+  clearInterval(S.timer); S.timer = null;
+  $('#play').innerHTML = '<i class="fa-solid fa-play"></i>';
+  $('#play').classList.remove('on');
+}
 
-        viewSizeBtn.onclick = () => {
-            viewMode = viewMode === 'compact' ? 'single' : 'compact';
-            renderGallery();
-            viewSizeBtn.innerHTML = viewMode === 'compact' ? `<i class="fa-solid fa-th-large text-xl"></i>` : `<i class="fa-solid fa-th-list text-xl"></i>`;
-        };
+/* Controls fade when idle so they never block the document */
+let idleT;
+function wake() {
+  const m = $('#modal');
+  m.classList.remove('idle');
+  clearTimeout(idleT);
+  idleT = setTimeout(() => m.classList.add('idle'), 2200);
+}
+$('#modal').addEventListener('mousemove', wake);
+$('#modal').addEventListener('touchstart', wake, { passive: true });
+document.addEventListener('fullscreenchange', () => {
+  const on = !!document.fullscreenElement;
+  $('#fs').innerHTML = `<i class="fa-solid ${on ? 'fa-compress' : 'fa-expand'}"></i>`;
+  $('#fs').classList.toggle('on', on);
+});
 
-        // ✅ Download ONLY when button is clicked
-        downloadBtn.onclick = () => {
-            const file = htmlFiles[currentIndex];
-            const a = document.createElement('a');
-            a.href = file.url;
-            a.download = file.name;
-            a.click();
-        };
+$('#prev').onclick = () => nav(-1);
+$('#next').onclick = () => nav(1);
+$('#close').onclick = close;
+$('#dl').onclick = download;
+$('#print').onclick = printDoc;
+$('#fs').onclick = toggleFs;
+$('#play').onclick = togglePlay;
+$('#zIn').onclick = () => setZoom(S.zoom + .25);
+$('#zOut').onclick = () => setZoom(S.zoom - .25);
 
-        printBtn.onclick = () => fullFrame.contentWindow?.print();
-        zoomBtn.onclick = () => fullFrame.classList.toggle('scale-110');
-        closeModalBtn.onclick = closeModal;
-        modalToggleBtn.onclick = toggleHeader;
-        prevBtn.onclick = () => { currentIndex = (currentIndex - 1 + htmlFiles.length) % htmlFiles.length; openModal(); };
-        nextBtn.onclick = () => { currentIndex = (currentIndex + 1) % htmlFiles.length; openModal(); };
-        addFilesBtn.onclick = () => htmlFilesInput.click();
-        htmlFilesInput.onchange = e => loadFiles(e.target.files);
+/* ---------- Toolbar ---------- */
+$('#q').addEventListener('input', e => { S.q = e.target.value; S.cur = 0; render(); });
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); S.type = b.dataset.t; render();
+});
+$('#sort').onchange = e => { S.sort = e.target.value; render(); };
+$('#dir').onclick = () => { S.desc = !S.desc; render(); };
+function setCols(n) { S.cols = Math.min(8, Math.max(1, n)); render(); }
+$('#dec').onclick = () => setCols(S.cols - 1);
+$('#inc').onclick = () => setCols(S.cols + 1);
+$('#add').onclick = () => $('#picker').click();
+$('#picker').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('#clear').onclick = () => { if (!S.files.length || !confirm('Remove all files from the gallery?')) return; S.files.forEach(f => URL.revokeObjectURL(f.url)); S.files = []; render(); };
 
-        initLazyLoad();
-        loadDefaultFile();
-    </script>
+/* ---------- Drag & drop ---------- */
+const drop = $('#drop');
+let dragDepth = 0;
+window.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; drop.classList.add('on'); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; drop.classList.remove('on'); } });
+window.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; drop.classList.remove('on'); addFiles(e.dataTransfer.files); });
 
+/* ---------- Keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, select')) { if (e.key === 'Escape') e.target.blur(); return; }
+  const open = $('#modal').classList.contains('open');
+  const k = e.key.toLowerCase();
+  if (open) {
+    if (e.key === 'ArrowLeft') nav(-1);
+    else if (e.key === 'ArrowRight') nav(1);
+    else if (e.key === 'Escape') close();
+    else if (k === 'f') toggleFs();
+    else if (k === 'd') download();
+    else if (k === 'p') printDoc();
+    else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    else if (e.key === '+' || e.key === '=') setZoom(S.zoom + .25);
+    else if (e.key === '-') setZoom(S.zoom - .25);
+    else if (e.key === '0') setZoom(1);
+    wake();
+  } else {
+    if (k === '/') { e.preventDefault(); $('#q').focus(); }
+    else if (e.key === '[') setCols(S.cols - 1);
+    else if (e.key === ']') setCols(S.cols + 1);
+    else if (k === 's') { S.desc = !S.desc; render(); }
+    else if (k === 'o') $('#picker').click();
+  }
+});
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+loadDemo();
+</script>
 </body>
 </html>
